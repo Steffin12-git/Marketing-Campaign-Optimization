@@ -6,30 +6,29 @@
 
 # ⭐ **Executive Summary**
 
-This project analyzes over **45,000+ customer interactions** from a Portuguese bank’s marketing campaigns to understand why customers subscribe to term deposits — and how the bank can significantly improve campaign ROI.
+This project analyzes **45,211 customer records** from a Portuguese bank’s marketing campaigns to understand why customers subscribe to term deposits — and how the bank can significantly improve campaign ROI.
 
 ### 🔥 TL;DR (30-Second Summary)
 
 **Prioritize high-balance, tertiary-educated customers contacted via cellular channels.
-Expected uplift: +12–26% in conversions based on statistical and predictive insights.
-Use the XGBoost lead-scoring model to identify and target the customers with the highest likelihood of subscription.**
+Use the XGBoost lead-scoring model to call the most likely customers first. In the test data, the top 10% of scored customers subscribed at 49%, against 12% overall.**
 
 ### 🧩 Key Findings
 
-* **Cellular contact is significantly more effective** than telephone (+3pp uplift, p=0.015).
+* **Customers contacted by cellular phone subscribe slightly more often** than by telephone (14.9% against 13.4%, p=0.015).
 * **Higher account balance strongly predicts subscription** (~35% difference).
 * **Education influences conversion** — tertiary customers are most receptive.
-* **Retired & unemployed groups engage longest**, improving success likelihood.
-* **Leak-free XGBoost model** identifies top 10% high-potential customers with ~2× likelihood.
+* **Retired & unemployed groups engage longest**, on average.
+* **Leak-free XGBoost model** finds a top 10% group that subscribes about 4.2× as often as the average customer in the test data.
 
 ### 🛠 Deliverables
 
-* ✔ Statistical testing (A/B, Chi-Square, t-Test, ANOVA)
+* ✔ Statistical testing (two-group comparison, Chi-Square, t-Test, ANOVA)
 * ✔ Predictive modeling pipeline
 * ✔ Champion model (XGBoost, no leakage)
-* ✔ FastAPI deployment
+* ✔ FastAPI service (runs locally)
 * ✔ Power BI storytelling dashboard
-* ✔ Economic impact analysis
+* ✔ Example impact calculation
 
 ---
 
@@ -55,7 +54,7 @@ The project must deliver:
 3. **Lead scoring to prioritize customers** before calling.
 4. **Statistically validated recommendations** (confidence intervals, uplift).
 5. **Actionable business insights** for non-technical stakeholders.
-6. **Deployed prediction engine** (FastAPI).
+6. **Prediction API** (FastAPI).
 7. **Integration-ready outputs** for Power BI, CRM tools, and marketing teams.
 8. **Data governance alignment** (fairness, privacy, compliance).
 
@@ -105,12 +104,12 @@ This project is organized using a **production-style structure**:
 
 # 🧪 **Phase 2 — Statistical Testing (Business-Driven)**
 
-### 1. **A/B Test — Contact Type**
+### 1. **Two-Group Comparison — Contact Type**
 
-**Cellular = 15%**, **Telephone = 12%**
-Lift = +3pp, p-value = 0.015
+**Cellular = 14.9%**, **Telephone = 13.4%**
+Difference = +1.5 percentage points, p-value = 0.015
 
-**Conclusion:** Cellular contact significantly improves subscriptions.
+**Conclusion:** Cellular customers subscribe slightly more often. This is existing data and not a controlled A/B test, so it shows a link and not a cause.
 
 ---
 
@@ -156,6 +155,8 @@ Retired & unemployed groups → longest engagement.
 | AUC      | 0.807      | 0.805 |
 | Accuracy | ~83%       | ~83%  |
 
+Only about 12% of customers subscribe, so accuracy alone is misleading. AUC is the main measure.
+
 ### Top Predictors:
 
 * Previous campaign success
@@ -185,7 +186,9 @@ All statistical test insights visualized.
 
 ---
 
-# 💰 **Phase 5 — Economic Impact (For 10,000 Contacts)**
+# 💰 **Phase 5 — Example Impact (For 10,000 Contacts)**
+
+These figures are an illustration. The conversion rates and the €150 value per customer are assumptions, not measured results.
 
 | Scenario        | Conv Rate | Incremental Conversions | Revenue @ €150 each |
 | --------------- | --------- | ----------------------- | ------------------- |
@@ -193,11 +196,11 @@ All statistical test insights visualized.
 | Model Targeting | 15%       | +300                    | €45,000             |
 | Cellular-First  | 14%       | +200                    | €30,000             |
 
-**Total potential uplift (combined strategy): +€75,000 per 10k calls**
+The two scenarios overlap, so their values must not be added together.
 
 ---
 
-# 🚀 **FastAPI Deployment**
+# 🚀 **FastAPI Service**
 
 ### Endpoints Overview
 
@@ -248,16 +251,15 @@ Open the API docs:
 
 ---
 
-# 🛡 **Fairness, Governance & Privacy**
+# 🛡 **Before Real Use**
 
-* No protected attributes modeled directly (pro-compliance).
-* Education-based targeting reviewed for ethical impact.
-* GDPR-aligned: prior consent required for outreach.
-* Recommended quarterly **model drift monitoring**.
+* The model uses age, marital status and education. Check it for unfair treatment of customer groups first.
+* Confirm customer consent and data protection rules with a legal team.
+* Check the model every quarter for **model drift**.
 
 ---
 
-# 🔄 **Reproducibility Guarantees**
+# 🔄 **Reproducibility**
 
 * Pinned dependency files
 * `champion_pipeline.joblib` saved
